@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Relay | Signals, data and speed to lead for seed to Series A teams</title>
+<meta name="description" content="Relay builds data enrichment, buying-signal tracking, lead routing and messaging playbooks for seed to Series A startups in SaaS, tech and retail." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+@theme {
+  --font-sans: "DM Sans", sans-serif;
+  --font-serif: "Instrument Serif", serif;
+}
+@layer base {
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body { background: #f5f5ef; }
+  ::selection { background: #c8ff36; color: #161714; }
+  section[id] { scroll-margin-top: 0; }
+}
+@layer utilities {
+  .signal-lime { background: #e7ffc2; color: #537500; }
+  .signal-violet { background: #eeeaff; color: #6654b6; }
+  .signal-blue { background: #e2f2ff; color: #34759e; }
+  .step-visual-1 {
+    background:
+      radial-gradient(circle at 50% 50%, #161714 0 7px, transparent 8px),
+      radial-gradient(circle at 50% 50%, transparent 0 19px, #161714 20px 21px, transparent 22px),
+      radial-gradient(circle at 50% 50%, transparent 0 31px, rgba(22, 23, 20, 0.18) 32px 33px, transparent 34px),
+      #c8ff36;
+  }
+  .step-visual-2 {
+    background:
+      linear-gradient(90deg, transparent 47%, #161714 48% 52%, transparent 53%),
+      linear-gradient(transparent 47%, #161714 48% 52%, transparent 53%),
+      #b9abff;
+    border-radius: 50%;
+    transform: rotate(45deg) scale(0.85);
+  }
+  .step-visual-3 { position: relative; overflow: hidden; background: #161714; }
+  .step-visual-3::before {
+    position: absolute; content: ""; width: 44px; height: 44px; left: 18px; top: 18px;
+    border: 7px solid #c8ff36; border-radius: 50%;
+  }
+  .step-visual-3::after {
+    position: absolute; content: ""; width: 18px; height: 18px; right: 8px; top: 8px;
+    background: #b9abff; border-radius: 50%;
+  }
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10" /></symbol>
+    <symbol id="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="m5 12 4 4L19 6" /></symbol>
+  </defs>
+</svg>
+
+<main class="min-h-screen overflow-hidden bg-[#f5f5ef] text-[#161714]">
+  <nav class="relative z-50 border-b border-black/10 bg-[#f5f5ef]/90 backdrop-blur-xl">
+    <div class="mx-auto flex h-20 max-w-[1240px] items-center justify-between px-5 sm:px-8">
+      <a href="#" class="flex items-center gap-2.5" aria-label="Relay home">
+        <span class="grid h-9 w-9 place-items-center rounded-full bg-[#161714]">
+          <span class="h-3.5 w-3.5 rounded-full border-[3px] border-[#c8ff36]"></span>
+        </span>
+        <span class="text-xl font-semibold tracking-[-0.04em]">relay</span>
+      </a>
+
+      <div class="hidden items-center gap-8 text-sm font-medium md:flex">
+        <a class="transition-colors hover:text-black/55" href="#challenges">Challenges</a>
+        <a class="transition-colors hover:text-black/55" href="#offer">What we build</a>
+        <a class="transition-colors hover:text-black/55" href="#how-it-works">How it works</a>
+        <a class="transition-colors hover:text-black/55" href="#about">About</a>
+      </div>
+
+      <div class="hidden items-center gap-3 md:flex">
+        <a href="#contact" class="group flex items-center gap-2 rounded-full bg-[#161714] px-5 py-3 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+          Book a call
+          <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><use href="#arrow" /></svg>
+        </a>
+      </div>
+
+      <button id="menuBtn" class="grid h-10 w-10 place-items-center rounded-full border border-black/15 md:hidden" aria-label="Toggle menu" aria-expanded="false">
+        <span class="space-y-1.5">
+          <span class="block h-px w-4 bg-current"></span>
+          <span class="block h-px w-4 bg-current"></span>
+        </span>
+      </button>
+    </div>
+
+    <div id="mobileMenu" class="hidden absolute inset-x-0 top-20 border-b border-black/10 bg-[#f5f5ef] p-5 md:hidden">
+      <div class="flex flex-col gap-4 text-lg font-medium">
+        <a href="#challenges">Challenges</a>
+        <a href="#offer">What we build</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#who">Who it's for</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="mt-2 rounded-full bg-[#161714] px-5 py-3 text-center text-sm text-white">Book a call</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="relative px-5 pb-20 pt-16 sm:px-8 sm:pt-24 lg:pb-28 lg:pt-28">
+    <div class="pointer-events-none absolute left-[7%] top-20 h-36 w-36 rounded-full bg-[#c8ff36]/50 blur-[90px]"></div>
+    <div class="mx-auto grid max-w-[1240px] items-center gap-14 lg:grid-cols-[1.02fr_.98fr] lg:gap-16">
+      <div class="relative z-10">
+        <div class="mb-7 inline-flex items-center gap-2 rounded-full border border-black/10 bg-white/55 px-3 py-2 text-[11px] font-bold tracking-[0.14em]">
+          <span class="relative flex h-2 w-2">
+            <span class="absolute h-full w-full animate-ping rounded-full bg-[#74a600] opacity-40"></span>
+            <span class="relative h-2 w-2 rounded-full bg-[#74a600]"></span>
+          </span>
+          FOR SEED TO SERIES A TEAMS
+        </div>
+        <h1 class="max-w-[720px] text-[clamp(3.4rem,7.2vw,6.7rem)] font-semibold leading-[0.89] tracking-[-0.068em]">Reach the right buyer<span class="relative ml-[0.16em] inline-block font-serif font-normal italic tracking-[-0.04em]">at the right moment.<svg class="absolute -bottom-3 left-0 w-full text-[#9ac51f]" viewBox="0 0 390 12" fill="none" preserveAspectRatio="none" aria-hidden="true"><path d="M2 8.5C95 1.5 282 1 388 6" stroke="currentColor" stroke-width="4" stroke-linecap="round" /></svg></span></h1>
+        <p class="mt-9 max-w-xl text-lg leading-8 text-black/60 sm:text-xl">
+          Small revenue teams lose deals to slow follow-up and thin research. We build the data, signals and routing behind your outreach, so every conversation starts with context and happens while the moment is live.
+        </p>
+        <div class="mt-9 flex flex-col gap-3 sm:flex-row">
+          <a href="#contact" class="group flex items-center justify-center gap-2 rounded-full bg-[#161714] px-6 py-4 text-sm font-semibold text-white transition-transform hover:-translate-y-0.5">
+            Book a working session
+            <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><use href="#arrow" /></svg>
+          </a>
+          <a href="#offer" class="flex items-center justify-center rounded-full border border-black/20 px-6 py-4 text-sm font-semibold transition-colors hover:bg-white/70">
+            See what we build
+          </a>
+        </div>
+        <p class="mt-5 flex items-center gap-2 text-xs font-medium text-black/45">
+          <span class="flex -space-x-2">
+            <span class="h-7 w-7 rounded-full border-2 border-[#f5f5ef]" style="background:#db8d6c"></span>
+            <span class="h-7 w-7 rounded-full border-2 border-[#f5f5ef]" style="background:#6d8fa3"></span>
+            <span class="h-7 w-7 rounded-full border-2 border-[#f5f5ef]" style="background:#b798c5"></span>
+          </span>
+          Built for SaaS, tech and retail teams with a small crew and a big number
+        </p>
+      </div>
+
+      <div id="platform" class="relative mx-auto w-full max-w-[570px]">
+        <div class="absolute -right-16 -top-12 h-56 w-56 rounded-full bg-[#bdaeff]/55 blur-[70px]"></div>
+        <div class="absolute -bottom-12 -left-16 h-48 w-48 rounded-full bg-[#c8ff36]/45 blur-[70px]"></div>
+        <div class="relative rotate-[1.5deg] rounded-[28px] border border-black/10 bg-[#1a1b18] p-3 shadow-[0_35px_80px_rgba(20,20,15,.22)]">
+          <div class="overflow-hidden rounded-[20px] bg-[#f9f9f4]">
+            <div class="flex items-center justify-between border-b border-black/10 px-5 py-4">
+              <div class="flex items-center gap-2">
+                <span class="grid h-6 w-6 place-items-center rounded-full bg-black">
+                  <span class="h-2 w-2 rounded-full bg-[#c8ff36]"></span>
+                </span>
+                <span class="text-xs font-bold">Signal feed</span>
+                <span class="rounded-full bg-black/[.06] px-2.5 py-1 text-[9px] font-bold tracking-[0.14em] text-black/45">EXAMPLE</span>
+              </div>
+            </div>
+            <div class="p-5 sm:p-6">
+              <div class="mb-5 flex items-end justify-between">
+                <div>
+                  <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-black/35">Priority accounts</p>
+                  <p class="mt-1 text-2xl font-semibold tracking-[-0.04em]">Ready for action</p>
+                </div>
+                <span class="rounded-full bg-[#e7ffc2] px-3 py-1.5 text-[10px] font-bold text-[#537500]">12 NEW</span>
+              </div>
+
+              <div class="space-y-2.5">
+                <div class="group flex items-center gap-3 rounded-2xl border border-black/[.08] bg-white p-3.5 shadow-[0_5px_20px_rgba(20,20,15,.04)] transition-transform hover:-translate-y-0.5 sm:p-4">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl signal-lime text-lg font-semibold">↗</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs font-bold sm:text-sm">Funding announced</p>
+                      <p class="shrink-0 text-[9px] font-semibold text-black/30">2m ago</p>
+                    </div>
+                    <p class="mt-1 truncate text-[10px] text-black/45 sm:text-xs">Series A closed, hiring across growth</p>
+                  </div>
+                </div>
+                <div class="group flex items-center gap-3 rounded-2xl border border-black/[.08] bg-white p-3.5 shadow-[0_5px_20px_rgba(20,20,15,.04)] transition-transform hover:-translate-y-0.5 sm:p-4">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl signal-violet text-lg font-semibold">◎</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs font-bold sm:text-sm">Pricing page visits</p>
+                      <p class="shrink-0 text-[9px] font-semibold text-black/30">8m ago</p>
+                    </div>
+                    <p class="mt-1 truncate text-[10px] text-black/45 sm:text-xs">3 visits from the same account today</p>
+                  </div>
+                </div>
+                <div class="group flex items-center gap-3 rounded-2xl border border-black/[.08] bg-white p-3.5 shadow-[0_5px_20px_rgba(20,20,15,.04)] transition-transform hover:-translate-y-0.5 sm:p-4">
+                  <span class="grid h-10 w-10 shrink-0 place-items-center rounded-xl signal-blue text-lg font-semibold">◇</span>
+                  <div class="min-w-0 flex-1">
+                    <div class="flex items-center justify-between gap-2">
+                      <p class="text-xs font-bold sm:text-sm">New leadership</p>
+                      <p class="shrink-0 text-[9px] font-semibold text-black/30">14m ago</p>
+                    </div>
+                    <p class="mt-1 truncate text-[10px] text-black/45 sm:text-xs">Head of Growth joined 12 days ago</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-5 rounded-2xl bg-[#c8ff36] p-4">
+                <div class="flex items-center justify-between">
+                  <p class="text-xs font-bold">Recommended next move</p>
+                  <span class="rounded-full bg-black px-2 py-1 text-[8px] font-bold text-white">HIGH FIT</span>
+                </div>
+                <p class="mt-2 text-sm leading-5 text-black/65">
+                  Reach out to Maya with a point of view on scaling her new growth team.
+                </p>
+                <div class="mt-4 flex items-center justify-between border-t border-black/15 pt-3 text-[10px] font-bold">
+                  <span>VIEW CONTEXT</span>
+                  <svg class="h-3.5 w-3.5"><use href="#arrow" /></svg>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="absolute -right-3 -top-5 rounded-2xl border border-black/10 bg-white px-4 py-3 shadow-xl sm:-right-8">
+          <p class="text-[9px] font-bold uppercase tracking-widest text-black/35">Time to action</p>
+          <p class="mt-0.5 text-xl font-semibold tracking-tight">4m 32s</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUDIENCE STRIP -->
+  <section class="border-y border-black/10 bg-white/45">
+    <div class="mx-auto flex max-w-[1240px] flex-col items-center justify-between gap-7 px-5 py-7 sm:px-8 lg:flex-row">
+      <p class="text-center text-[10px] font-bold uppercase tracking-[0.2em] text-black/40 lg:text-left">Built for teams like yours</p>
+      <div class="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 text-sm font-bold tracking-[-0.02em] text-black/35 sm:gap-x-16">
+        <span>SaaS</span><span>Tech startups</span><span class="font-serif text-lg italic">Retail &amp; ecommerce</span><span>Seed</span><span>Series A</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHALLENGES -->
+  <section id="challenges" class="px-5 py-24 sm:px-8 sm:py-32">
+    <div class="mx-auto max-w-[1240px]">
+      <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+        <div>
+          <p class="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-black/40">The challenge</p>
+          <h2 class="text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-6xl">Lean team, big number.<br />Here's what gets <span class="font-serif font-normal italic">in the way.</span></h2>
+        </div>
+        <p class="max-w-xl text-lg leading-8 text-black/55 lg:justify-self-end">
+          Seed and Series A teams rarely lack effort. They lack the time, data and process to point that effort at the right accounts at the right moment.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <article class="rounded-[24px] border border-black/10 bg-white/60 p-7 sm:p-8">
+          <p class="text-[9px] font-bold tracking-[0.18em] text-black/35">SPEED</p>
+          <h3 class="mt-5 text-2xl font-semibold tracking-[-0.035em]">Leads go cold</h3>
+          <p class="mt-3 text-sm leading-6 text-black/55">Inbound requests and buying signals land in a queue. Nobody owns the first reply, so the buyer ends up talking to whoever answered faster.</p>
+        </article>
+        <article class="rounded-[24px] border border-black/10 bg-white/60 p-7 sm:p-8">
+          <p class="text-[9px] font-bold tracking-[0.18em] text-black/35">TIME</p>
+          <h3 class="mt-5 text-2xl font-semibold tracking-[-0.035em]">Research eats the day</h3>
+          <p class="mt-3 text-sm leading-6 text-black/55">Founders and reps open tab after tab to find a contact, a title and a reason to reach out. That is selling time spent on admin.</p>
+        </article>
+        <article class="rounded-[24px] border border-black/10 bg-white/60 p-7 sm:p-8">
+          <p class="text-[9px] font-bold tracking-[0.18em] text-black/35">DATA</p>
+          <h3 class="mt-5 text-2xl font-semibold tracking-[-0.035em]">The CRM can't be trusted</h3>
+          <p class="mt-3 text-sm leading-6 text-black/55">Missing fields, duplicates and stale contacts. Reports become guesses and routing rules quietly break.</p>
+        </article>
+        <article class="rounded-[24px] border border-black/10 bg-white/60 p-7 sm:p-8">
+          <p class="text-[9px] font-bold tracking-[0.18em] text-black/35">RELEVANCE</p>
+          <h3 class="mt-5 text-2xl font-semibold tracking-[-0.035em]">Outreach sounds like everyone else's</h3>
+          <p class="mt-3 text-sm leading-6 text-black/55">Without a real reason to write, messages get ignored, and a bad send rate can hurt your domain's reputation.</p>
+        </article>
+        <article class="rounded-[24px] border border-black/10 bg-white/60 p-7 sm:p-8">
+          <p class="text-[9px] font-bold tracking-[0.18em] text-black/35">STACK</p>
+          <h3 class="mt-5 text-2xl font-semibold tracking-[-0.035em]">Tools that don't talk</h3>
+          <p class="mt-3 text-sm leading-6 text-black/55">A sequencer here, a CRM there, a spreadsheet in the middle. You pay for the stack and still copy and paste between tabs.</p>
+        </article>
+        <article class="rounded-[24px] border border-black/10 bg-white/60 p-7 sm:p-8">
+          <p class="text-[9px] font-bold tracking-[0.18em] text-black/35">SCALE</p>
+          <h3 class="mt-5 text-2xl font-semibold tracking-[-0.035em]">No repeatable motion</h3>
+          <p class="mt-3 text-sm leading-6 text-black/55">Founder-led selling works until it has to scale. The next stage asks for a process the team can run, not one person's instincts.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section id="offer" class="border-y border-black/10 bg-white/45 px-5 py-24 sm:px-8 sm:py-32">
+    <div class="mx-auto max-w-[1240px]">
+      <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+        <div>
+          <p class="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-black/40">What we build</p>
+          <h2 class="text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-6xl">One system, from signal to <span class="font-serif font-normal italic">conversation.</span></h2>
+        </div>
+        <p class="max-w-xl text-lg leading-8 text-black/55 lg:justify-self-end">
+          We set up each piece as a scoped project, connect it to the tools you already use, and hand your team the playbook to run it.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-4 md:grid-cols-2">
+        <article class="group rounded-[28px] border border-black/10 bg-[#f9f9f4] p-7 transition-transform hover:-translate-y-0.5 sm:p-9">
+          <div class="flex items-center justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-xl signal-lime text-xl font-semibold">◎</span>
+            <span class="text-xs font-bold text-black/30">01</span>
+          </div>
+          <h3 class="mt-8 text-3xl font-semibold tracking-[-0.04em]">Data enrichment</h3>
+          <p class="mt-3 max-w-md text-base leading-7 text-black/55">Complete every account and contact record automatically. If one data source comes up empty, the next one fills the gap, so your team stops researching by hand.</p>
+          <p class="mt-7 text-[9px] font-bold tracking-[0.18em] text-black/35">SOLVES: COLD DATA, MANUAL RESEARCH</p>
+        </article>
+        <article class="group rounded-[28px] border border-black/10 bg-[#f9f9f4] p-7 transition-transform hover:-translate-y-0.5 sm:p-9">
+          <div class="flex items-center justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-xl signal-violet text-xl font-semibold">↗</span>
+            <span class="text-xs font-bold text-black/30">02</span>
+          </div>
+          <h3 class="mt-8 text-3xl font-semibold tracking-[-0.04em]">Buying signals</h3>
+          <p class="mt-3 max-w-md text-base leading-7 text-black/55">Funding, hiring, leadership changes, tech stack moves, pricing page visits and product activity, scored against your ideal customer so the list ranks itself.</p>
+          <p class="mt-7 text-[9px] font-bold tracking-[0.18em] text-black/35">SOLVES: NO REASON TO REACH OUT</p>
+        </article>
+        <article class="group rounded-[28px] border border-black/10 bg-[#f9f9f4] p-7 transition-transform hover:-translate-y-0.5 sm:p-9">
+          <div class="flex items-center justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-xl signal-blue text-xl font-semibold">◇</span>
+            <span class="text-xs font-bold text-black/30">03</span>
+          </div>
+          <h3 class="mt-8 text-3xl font-semibold tracking-[-0.04em]">Speed-to-lead routing</h3>
+          <p class="mt-3 max-w-md text-base leading-7 text-black/55">The right owner gets an alert with full account context, inside the CRM or chat tool your team already lives in, while the signal is still fresh.</p>
+          <p class="mt-7 text-[9px] font-bold tracking-[0.18em] text-black/35">SOLVES: SLOW FOLLOW-UP</p>
+        </article>
+        <article class="group rounded-[28px] border border-black/10 bg-[#f9f9f4] p-7 transition-transform hover:-translate-y-0.5 sm:p-9">
+          <div class="flex items-center justify-between">
+            <span class="grid h-12 w-12 place-items-center rounded-xl signal-lime text-xl font-semibold">→</span>
+            <span class="text-xs font-bold text-black/30">04</span>
+          </div>
+          <h3 class="mt-8 text-3xl font-semibold tracking-[-0.04em]">Messaging playbooks</h3>
+          <p class="mt-3 max-w-md text-base leading-7 text-black/55">Plain-language plays for each signal type, so founders and reps open with something relevant and every message sounds like your company.</p>
+          <p class="mt-7 text-[9px] font-bold tracking-[0.18em] text-black/35">SOLVES: GENERIC OUTREACH</p>
+        </article>
+      </div>
+      <p class="mt-8 text-sm text-black/50">Also in scope when needed: CRM clean-up, stack integration and a KPI dashboard.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section id="how-it-works" class="px-5 py-24 sm:px-8 sm:py-32">
+    <div class="mx-auto max-w-[1240px]">
+      <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+        <div>
+          <p class="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-black/40">How it works</p>
+          <h2 class="text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-6xl">A faster path to<br />a real <span class="font-serif font-normal italic">yes.</span></h2>
+        </div>
+        <p class="max-w-xl text-lg leading-8 text-black/55 lg:justify-self-end">
+          Scoped projects, billed hourly, with the plan agreed before we start. You see what gets built and why.
+        </p>
+      </div>
+
+      <div class="mt-16 grid border-t border-black/15 md:grid-cols-3">
+        <article class="group relative py-9 md:px-8 md:py-12 md:pl-0">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-black/30">01</span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-black/15 transition-colors group-hover:bg-[#c8ff36]">
+              <svg class="h-4 w-4"><use href="#arrow" /></svg>
+            </span>
+          </div>
+          <div class="mt-10 h-20 w-20 rounded-2xl step-visual-1" aria-hidden="true"></div>
+          <h3 class="mt-8 text-2xl font-semibold tracking-[-0.035em]">Map the gaps</h3>
+          <p class="mt-3 max-w-sm text-sm leading-6 text-black/50">We review your stack, your data and your ideal customer, then pinpoint where leads and hours are leaking.</p>
+          <p class="mt-7 text-[9px] font-bold tracking-[0.18em] text-black/35">DISCOVERY</p>
+        </article>
+        <article class="group relative py-9 md:px-8 md:py-12 border-t border-black/15 md:border-l md:border-t-0">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-black/30">02</span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-black/15 transition-colors group-hover:bg-[#c8ff36]">
+              <svg class="h-4 w-4"><use href="#arrow" /></svg>
+            </span>
+          </div>
+          <div class="mt-10 h-20 w-20 rounded-2xl step-visual-2" aria-hidden="true"></div>
+          <h3 class="mt-8 text-2xl font-semibold tracking-[-0.035em]">Build the system</h3>
+          <p class="mt-3 max-w-sm text-sm leading-6 text-black/50">We set up enrichment, signals and routing in your tools, then test them against your real accounts before anyone relies on them.</p>
+          <p class="mt-7 text-[9px] font-bold tracking-[0.18em] text-black/35">IMPLEMENTATION</p>
+        </article>
+        <article class="group relative py-9 md:px-8 md:py-12 border-t border-black/15 md:border-l md:border-t-0">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-black/30">03</span>
+            <span class="grid h-9 w-9 place-items-center rounded-full border border-black/15 transition-colors group-hover:bg-[#c8ff36]">
+              <svg class="h-4 w-4"><use href="#arrow" /></svg>
+            </span>
+          </div>
+          <div class="mt-10 h-20 w-20 rounded-2xl step-visual-3" aria-hidden="true"></div>
+          <h3 class="mt-8 text-2xl font-semibold tracking-[-0.035em]">Hand it to your team</h3>
+          <p class="mt-3 max-w-sm text-sm leading-6 text-black/50">Your team gets the playbooks and a dashboard. They run the conversations, and the system keeps feeding them the right ones.</p>
+          <p class="mt-7 text-[9px] font-bold tracking-[0.18em] text-black/35">ENABLEMENT</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS / KPIs -->
+  <section id="results" class="bg-[#171815] px-5 py-24 text-white sm:px-8 sm:py-32">
+    <div class="mx-auto max-w-[1240px]">
+      <div class="grid gap-14 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-[#c8ff36]">Measured, not promised</p>
+          <h2 class="mt-6 max-w-xl text-5xl font-semibold leading-[0.96] tracking-[-0.055em] sm:text-6xl">
+            Track what changes, with your own numbers.
+          </h2>
+          <p class="mt-7 max-w-lg text-base leading-7 text-white/55">
+            Every project starts with a baseline and ends with a dashboard. We track these KPIs with you and tell you plainly what is and isn't moving. We don't promise results we can't control.
+          </p>
+          <div class="mt-9 space-y-4">
+            <div class="flex items-center gap-3 text-sm text-white/80">
+              <span class="grid h-6 w-6 place-items-center rounded-full bg-[#c8ff36] text-black"><svg class="h-4 w-4"><use href="#check" /></svg></span>
+              Know which accounts deserve attention today
+            </div>
+            <div class="flex items-center gap-3 text-sm text-white/80">
+              <span class="grid h-6 w-6 place-items-center rounded-full bg-[#c8ff36] text-black"><svg class="h-4 w-4"><use href="#check" /></svg></span>
+              Give every rep and founder the context to sound credible
+            </div>
+            <div class="flex items-center gap-3 text-sm text-white/80">
+              <span class="grid h-6 w-6 place-items-center rounded-full bg-[#c8ff36] text-black"><svg class="h-4 w-4"><use href="#check" /></svg></span>
+              Spend the hours on conversations, not research
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="col-span-2 rounded-[24px] border border-white/10 bg-white/[.055] p-6 sm:p-8">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/35">KPI 01</p>
+            <p class="mt-3 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">Speed to first touch</p>
+            <p class="mt-3 text-sm text-white/40">Time from a buying signal or inbound lead to the first human reply.</p>
+          </div>
+          <div class="rounded-[24px] bg-[#c8ff36] p-6 text-black sm:p-8">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-black/45">KPI 02</p>
+            <p class="mt-6 text-2xl font-semibold tracking-[-0.05em] sm:text-3xl">Data coverage</p>
+            <p class="mt-2 text-xs text-black/55">Share of target accounts with complete, verified records.</p>
+          </div>
+          <div class="rounded-[24px] bg-[#b9abff] p-6 text-black sm:p-8">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-black/45">KPI 03</p>
+            <p class="mt-6 text-2xl font-semibold tracking-[-0.05em] sm:text-3xl">Signal to meeting</p>
+            <p class="mt-2 text-xs text-black/55">How many signals turn into booked conversations.</p>
+          </div>
+          <div class="col-span-2 rounded-[24px] border border-white/10 bg-white/[.055] p-6 sm:p-8">
+            <p class="text-[10px] font-bold uppercase tracking-[0.16em] text-white/35">KPI 04</p>
+            <p class="mt-3 text-3xl font-semibold tracking-[-0.05em] sm:text-4xl">Pipeline from signals</p>
+            <p class="mt-3 text-sm text-white/40">Qualified opportunities that started with a tracked signal.</p>
+          </div>
+        </div>
+      </div>
+      <p class="mt-8 text-[10px] text-white/30">KPIs are agreed per project and tracked together. No outcome is guaranteed.</p>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section id="who" class="px-5 py-24 sm:px-8 sm:py-32">
+    <div class="mx-auto max-w-[1240px]">
+      <div class="grid gap-8 lg:grid-cols-[.8fr_1.2fr] lg:items-end">
+        <div>
+          <p class="mb-5 text-[11px] font-bold uppercase tracking-[0.18em] text-black/40">Who it's for</p>
+          <h2 class="text-5xl font-semibold leading-[0.95] tracking-[-0.055em] sm:text-6xl">Built for tech, SaaS and <span class="font-serif font-normal italic">retail.</span></h2>
+        </div>
+        <p class="max-w-xl text-lg leading-8 text-black/55 lg:justify-self-end">
+          Seed to Series A companies with a small go-to-market crew, a CRM that needs work, and no spare hours. The signals we watch change by sector.
+        </p>
+      </div>
+
+      <div class="mt-16 grid gap-4 md:grid-cols-3">
+        <article class="rounded-[28px] border border-black/10 bg-white p-7 shadow-[0_5px_20px_rgba(20,20,15,.04)] sm:p-8">
+          <span class="grid h-10 w-10 place-items-center rounded-xl signal-violet text-lg font-semibold">↗</span>
+          <h3 class="mt-6 text-2xl font-semibold tracking-[-0.035em]">SaaS, seed to A</h3>
+          <p class="mt-5 text-[9px] font-bold tracking-[0.18em] text-black/35">WHAT YOU NEED</p>
+          <p class="mt-2 text-sm leading-6 text-black/55">A repeatable way to find accounts that fit and reach them before a competitor does.</p>
+          <p class="mt-5 text-[9px] font-bold tracking-[0.18em] text-black/35">SIGNALS WE WATCH</p>
+          <p class="mt-2 text-sm leading-6 text-black/55">Funding rounds, hiring in target roles, tech stack changes, pricing page and product activity.</p>
+        </article>
+        <article class="rounded-[28px] border border-black/10 bg-white p-7 shadow-[0_5px_20px_rgba(20,20,15,.04)] sm:p-8">
+          <span class="grid h-10 w-10 place-items-center rounded-xl signal-blue text-lg font-semibold">◇</span>
+          <h3 class="mt-6 text-2xl font-semibold tracking-[-0.035em]">Tech startups</h3>
+          <p class="mt-5 text-[9px] font-bold tracking-[0.18em] text-black/35">WHAT YOU NEED</p>
+          <p class="mt-2 text-sm leading-6 text-black/55">Founders still selling, with no time for manual research and a CRM that is half empty.</p>
+          <p class="mt-5 text-[9px] font-bold tracking-[0.18em] text-black/35">SIGNALS WE WATCH</p>
+          <p class="mt-2 text-sm leading-6 text-black/55">Product launches, new leadership, integrations announced, community and developer activity.</p>
+        </article>
+        <article class="rounded-[28px] border border-black/10 bg-white p-7 shadow-[0_5px_20px_rgba(20,20,15,.04)] sm:p-8">
+          <span class="grid h-10 w-10 place-items-center rounded-xl signal-lime text-lg font-semibold">◎</span>
+          <h3 class="mt-6 text-2xl font-semibold tracking-[-0.035em]">Retail and ecommerce</h3>
+          <p class="mt-5 text-[9px] font-bold tracking-[0.18em] text-black/35">WHAT YOU NEED</p>
+          <p class="mt-2 text-sm leading-6 text-black/55">Growth into retailers, distributors and marketplaces, with buyer data scattered across spreadsheets, inboxes and platforms.</p>
+          <p class="mt-5 text-[9px] font-bold tracking-[0.18em] text-black/35">SIGNALS WE WATCH</p>
+          <p class="mt-2 text-sm leading-6 text-black/55">New store openings, buyer and merchant changes, seasonal buying windows, marketplace listing activity.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="px-5 pb-24 sm:px-8 sm:pb-32">
+    <div class="mx-auto max-w-[1240px]">
+      <div class="relative overflow-hidden rounded-[32px] bg-[#c8ff36] px-6 py-16 sm:px-12 sm:py-20 lg:px-20">
+        <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full border-[55px] border-black/[.06]"></div>
+        <div class="absolute -bottom-24 right-36 h-52 w-52 rounded-full border-[40px] border-white/25"></div>
+        <div class="relative grid gap-12 lg:grid-cols-[1.3fr_.7fr] lg:items-end">
+          <div class="max-w-3xl">
+            <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-black/45">Why this approach</p>
+            <p class="mt-7 text-4xl font-semibold leading-[1.05] tracking-[-0.05em] sm:text-6xl">
+              The best outreach doesn't feel like outreach. It feels like good timing.
+            </p>
+            <p class="mt-8 max-w-xl text-base leading-7 text-black/65">
+              Behind it are 17+ years in B2B and B2C sales, marketing and RevOps, three companies founded, and Salesforce and RevOps certifications. Seen from the sales seat and the operations seat, which is why the systems we build get used.
+            </p>
+          </div>
+          <div class="rounded-[24px] bg-black/[.07] p-6 sm:p-7">
+            <p class="text-[10px] font-bold uppercase tracking-[0.18em] text-black/50">What we don't do</p>
+            <p class="mt-3 text-sm leading-6 text-black/70">We don't run your outreach, book your meetings or close your deals. We build the system your team runs, and we make it easy to run.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="px-5 pb-8 sm:px-8">
+    <div class="mx-auto max-w-[1240px] overflow-hidden rounded-[32px] bg-[#171815] text-white">
+      <div class="grid gap-10 px-6 py-14 sm:px-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-end lg:px-16">
+        <div>
+          <p class="text-[10px] font-bold uppercase tracking-[0.2em] text-[#c8ff36]">Your next conversation starts here</p>
+          <h2 class="mt-5 max-w-3xl text-5xl font-semibold leading-[.95] tracking-[-0.055em] sm:text-7xl">Ready to find where your pipeline leaks?</h2>
+          <p class="mt-6 max-w-xl text-base leading-7 text-white/55">Bring your CRM, your stack and your target customer. We'll map the gaps together in a working session.</p>
+        </div>
+        <a href="mailto:hello@relay.example" class="group flex w-fit items-center gap-3 rounded-full bg-[#c8ff36] px-6 py-4 text-sm font-bold text-black transition-transform hover:-translate-y-0.5">
+          Book a working session
+          <svg class="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"><use href="#arrow" /></svg>
+        </a>
+      </div>
+      <footer class="flex flex-col gap-6 border-t border-white/10 px-6 py-7 text-xs text-white/35 sm:flex-row sm:items-center sm:justify-between sm:px-12 lg:px-16">
+        <div class="flex items-center gap-2 text-base font-semibold text-white">
+          <span class="h-5 w-5 rounded-full border-[5px] border-[#c8ff36]"></span> relay
+        </div>
+        <p>© 2026 Relay. Built for better conversations.</p>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  var btn = document.getElementById('menuBtn');
+  var menu = document.getElementById('mobileMenu');
+  function setOpen(open) {
+    menu.classList.toggle('hidden', !open);
+    btn.setAttribute('aria-expanded', String(open));
+  }
+  btn.addEventListener('click', function () { setOpen(menu.classList.contains('hidden')); });
+  menu.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { setOpen(false); }); });
+})();
+</script>
+</body>
+</html>
